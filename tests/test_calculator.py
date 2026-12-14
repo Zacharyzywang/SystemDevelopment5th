@@ -162,4 +162,35 @@ class TestDivision:
         assert result == expected
 
 
+@pytest.mark.parametrize("a, b", [
+    (1_000_001, 5),
+    (-1_000_001, 5),
+    (5, 1_000_001),
+    (5, -1_000_001),
+])
+class TestInvalidInput:
+    """Reject either operand outside the allowed range."""
 
+    def test_add_invalid_input(self, a, b):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.add(a, b)
+
+    def test_subtract_invalid_input(self, a, b):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.subtract(a, b)
+
+    def test_multiply_invalid_input(self, a, b):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.multiply(a, b)
+
+    def test_divide_invalid_input(self, a, b):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.divide(a, b)
