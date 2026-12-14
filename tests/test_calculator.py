@@ -161,6 +161,13 @@ class TestDivision:
         # Assert
         assert result == expected
 
+    def test_divide_by_zero(self):
+        """Reject division by zero."""
+        calc = Calculator()
+
+        with pytest.raises(ValueError, match="^Cannot divide by zero$"):
+            calc.divide(10, 0)
+
 
 @pytest.mark.parametrize("a, b", [
     (1_000_001, 5),
