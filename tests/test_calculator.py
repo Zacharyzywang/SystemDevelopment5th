@@ -3,18 +3,22 @@ Test suite for the Calculator class.
 """
 
 import pytest
+
 from calculator.calculator import Calculator, InvalidInputException
 
 
 class TestAddition:
     """Tests for the add method."""
 
-    @pytest.mark.parametrize("a, b, expected", [
-        (-1_000_000, 0, -1_000_000),
-        (1_000_000, 0, 1_000_000),
-        (0, -1_000_000, -1_000_000),
-        (0, 1_000_000, 1_000_000),
-    ])
+    @pytest.mark.parametrize(
+        "a, b, expected",
+        [
+            (-1_000_000, 0, -1_000_000),
+            (1_000_000, 0, 1_000_000),
+            (0, -1_000_000, -1_000_000),
+            (0, 1_000_000, 1_000_000),
+        ],
+    )
     def test_add_accepts_input_limits(self, a, b, expected):
         """Both operands may equal either inclusive limit."""
         calc = Calculator()
@@ -181,18 +185,24 @@ class TestDivision:
             calc.divide(10, 0)
 
 
-@pytest.mark.parametrize("operation", [
-    Calculator.add,
-    Calculator.subtract,
-    Calculator.multiply,
-    Calculator.divide,
-])
-@pytest.mark.parametrize("a, b, invalid_operand", [
-    (1_000_001, 5, "a"),
-    (-1_000_001, 5, "a"),
-    (5, 1_000_001, "b"),
-    (5, -1_000_001, "b"),
-])
+@pytest.mark.parametrize(
+    "operation",
+    [
+        Calculator.add,
+        Calculator.subtract,
+        Calculator.multiply,
+        Calculator.divide,
+    ],
+)
+@pytest.mark.parametrize(
+    "a, b, invalid_operand",
+    [
+        (1_000_001, 5, "a"),
+        (-1_000_001, 5, "a"),
+        (5, 1_000_001, "b"),
+        (5, -1_000_001, "b"),
+    ],
+)
 def test_invalid_input(operation, a, b, invalid_operand):
     """Each operation should identify the operand outside the allowed range."""
     calc = Calculator()
