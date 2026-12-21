@@ -20,7 +20,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install pytest
-        run: python -m pip install pytest
-      - name: Run tests
-        run: python -m pytest tests/ -v
+      - name: Install dependencies
+        run: python -m pip install pytest pytest-cov
+      - name: Run tests with coverage
+        run: python -m pytest tests/ -v --cov=src --cov-report=term-missing --cov-report=html
+      - name: Upload coverage HTML report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report-${{ matrix.python-version }}
+          path: htmlcov/
+      - name: Coverage summary
+        if: matrix.python-version == '3.13'
+        run: |
+          echo "## Coverage Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python -m coverage report >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
